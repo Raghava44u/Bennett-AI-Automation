@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SoAI Dashboard — Bennett University</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- Ambient Background -->
+<div class="ambient-bg">
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+  <div class="ambient-orb orb-3"></div>
+</div>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="logo">
+      <div class="logo-mark">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+          <path d="M11 2L20 7V15L11 20L2 15V7L11 2Z" fill="url(#logoGrad)" stroke="none"/>
+          <path d="M11 6L16 9V13L11 16L6 13V9L11 6Z" fill="rgba(255,255,255,0.15)" stroke="none"/>
+          <defs>
+            <linearGradient id="logoGrad" x1="2" y1="2" x2="20" y2="20" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#818cf8"/>
+              <stop offset="100%" stop-color="#c084fc"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <span class="logo-name">SoAI</span>
+        <span class="logo-sub">Bennett University</span>
+      </div>
+    </div>
+    <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+      <i data-lucide="panel-left-close" size="16"></i>
+    </button>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section">
+      <span class="nav-label">Main</span>
+      <a href="#" class="nav-item active" data-page="dashboard">
+        <i data-lucide="layout-dashboard" size="16"></i>
+        <span>Dashboard</span>
+        <div class="nav-indicator"></div>
+      </a>
+      <a href="#" class="nav-item" data-page="calendar">
+        <i data-lucide="calendar-days" size="16"></i>
+        <span>Calendar</span>
+      </a>
+      <a href="#" class="nav-item" data-page="posts">
+        <i data-lucide="file-text" size="16"></i>
+        <span>Posts</span>
+        <span class="nav-badge">12</span>
+      </a>
+    </div>
+    <div class="nav-section">
+      <span class="nav-label">Insights</span>
+      <a href="#" class="nav-item disabled" data-page="analytics">
+        <i data-lucide="bar-chart-3" size="16"></i>
+        <span>Analytics</span>
+        <span class="nav-chip">Soon</span>
+      </a>
+      <a href="#" class="nav-item" data-page="settings">
+        <i data-lucide="settings-2" size="16"></i>
+        <span>Settings</span>
+      </a>
+    </div>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="sidebar-footer-card">
+      <div class="footer-icon">
+        <i data-lucide="zap" size="14"></i>
+      </div>
+      <div class="footer-text">
+        <span class="footer-title">AI Credits</span>
+        <span class="footer-sub">840 / 1000 used</span>
+      </div>
+    </div>
+    <div class="credits-bar">
+      <div class="credits-fill" style="width: 84%"></div>
+    </div>
+  </div>
+</aside>
+
+<!-- Main Content -->
+<div class="main-wrapper" id="mainWrapper">
+
+  <!-- Top Navbar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="mobile-menu-btn" id="mobileMenuBtn">
+        <i data-lucide="menu" size="18"></i>
+      </button>
+      <div class="breadcrumb" id="breadcrumb">
+        <span>Dashboard</span>
+      </div>
+    </div>
+    <div class="topbar-center">
+      <div class="search-wrap">
+        <i data-lucide="search" size="14"></i>
+        <input type="text" class="search-input" placeholder="Search posts, topics, pillars…" id="globalSearch" />
+        <span class="search-kbd">⌘K</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button class="icon-btn" id="notifBtn">
+        <i data-lucide="bell" size="16"></i>
+        <span class="notif-dot"></span>
+      </button>
+      <div class="avatar-wrap" id="avatarBtn">
+        <div class="avatar">
+          <span>AK</span>
+        </div>
+        <div class="avatar-info">
+          <span class="avatar-name">Admin</span>
+          <span class="avatar-role">SoAI Team</span>
+        </div>
+        <i data-lucide="chevron-down" size="14"></i>
+        <!-- Profile Dropdown -->
+        <div class="profile-dropdown" id="profileDropdown">
+          <div class="dropdown-header">
+            <div class="dropdown-avatar">AK</div>
+            <div>
+              <div class="dropdown-name">Admin Kumar</div>
+              <div class="dropdown-email">admin@bennett.edu.in</div>
+            </div>
+          </div>
+          <div class="dropdown-divider"></div>
+          <a href="#" class="dropdown-item"><i data-lucide="user" size="14"></i> Profile</a>
+          <a href="#" class="dropdown-item"><i data-lucide="key" size="14"></i> API Keys</a>
+          <a href="#" class="dropdown-item"><i data-lucide="settings" size="14"></i> Settings</a>
+          <div class="dropdown-divider"></div>
+          <a href="#" class="dropdown-item danger"><i data-lucide="log-out" size="14"></i> Sign Out</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Content -->
+  <main class="page-content" id="pageContent">
+
+    <!-- ===== DASHBOARD PAGE ===== -->
+    <section class="page" id="page-dashboard">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Good morning, SoAI 👋</h1>
+          <p class="page-subtitle">Here's what's happening with your content pipeline today.</p>
+        </div>
+        <button class="btn btn-primary" id="createPostBtnDash">
+          <i data-lucide="sparkles" size="15"></i>
+          Create Post
+        </button>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-card skeleton-card" id="statCard1">
+          <div class="stat-icon-wrap" style="--icon-color: #818cf8;">
+            <i data-lucide="layers" size="18"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">Total Posts</span>
+            <span class="stat-value" id="statTotal">—</span>
+          </div>
+          <div class="stat-trend up">
+            <i data-lucide="trending-up" size="12"></i>
+            <span>+3 this week</span>
+          </div>
+        </div>
+        <div class="stat-card skeleton-card" id="statCard2">
+          <div class="stat-icon-wrap" style="--icon-color: #f59e0b;">
+            <i data-lucide="pencil" size="18"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">Drafts</span>
+            <span class="stat-value" id="statDrafts">—</span>
+          </div>
+          <div class="stat-trend neutral">
+            <i data-lucide="minus" size="12"></i>
+            <span>No change</span>
+          </div>
+        </div>
+        <div class="stat-card skeleton-card" id="statCard3">
+          <div class="stat-icon-wrap" style="--icon-color: #10b981;">
+            <i data-lucide="check-circle-2" size="18"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">Ready to Publish</span>
+            <span class="stat-value" id="statReady">—</span>
+          </div>
+          <div class="stat-trend up">
+            <i data-lucide="trending-up" size="12"></i>
+            <span>+2 ready</span>
+          </div>
+        </div>
+        <div class="stat-card skeleton-card" id="statCard4">
+          <div class="stat-icon-wrap" style="--icon-color: #c084fc;">
+            <i data-lucide="calendar-check" size="18"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-label">This Week</span>
+            <span class="stat-value" id="statWeek">—</span>
+          </div>
+          <div class="stat-trend up">
+            <i data-lucide="trending-up" size="12"></i>
+            <span>On schedule</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Activity Feed + Platform Split -->
+      <div class="dash-grid">
+        <div class="dash-card glass-card">
+          <div class="card-header">
+            <div class="card-title-wrap">
+              <h3 class="card-title">Recent Activity</h3>
+              <span class="card-sub">Latest posts in pipeline</span>
+            </div>
+            <button class="btn btn-ghost btn-sm" onclick="navigateTo('posts')">View all <i data-lucide="arrow-right" size="13"></i></button>
+          </div>
+          <div class="activity-list" id="activityList">
+            <div class="skeleton-list">
+              <div class="skeleton-item"></div>
+              <div class="skeleton-item"></div>
+              <div class="skeleton-item"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-right">
+          <div class="dash-card glass-card platform-split">
+            <div class="card-header">
+              <div class="card-title-wrap">
+                <h3 class="card-title">Platform Split</h3>
+                <span class="card-sub">Content distribution</span>
+              </div>
+            </div>
+            <div class="platform-chart" id="platformChart">
+              <div class="donut-wrap">
+                <svg class="donut-svg" viewBox="0 0 120 120">
+                  <circle class="donut-bg" cx="60" cy="60" r="45" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="14"/>
+                  <circle class="donut-ig" cx="60" cy="60" r="45" fill="none" stroke="url(#igGrad)" stroke-width="14" stroke-linecap="round"
+                    stroke-dasharray="0 283" transform="rotate(-90 60 60)" id="donutIg"/>
+                  <circle class="donut-li" cx="60" cy="60" r="45" fill="none" stroke="url(#liGrad)" stroke-width="14" stroke-linecap="round"
+                    stroke-dasharray="0 283" transform="rotate(-90 60 60)" id="donutLi"/>
+                  <defs>
+                    <linearGradient id="igGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#f97316"/>
+                      <stop offset="100%" stop-color="#ec4899"/>
+                    </linearGradient>
+                    <linearGradient id="liGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#3b82f6"/>
+                      <stop offset="100%" stop-color="#818cf8"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <div class="donut-center">
+                  <span class="donut-total" id="donutTotal">12</span>
+                  <span class="donut-label">Posts</span>
+                </div>
+              </div>
+              <div class="platform-legend">
+                <div class="legend-item">
+                  <span class="legend-dot" style="background: linear-gradient(135deg,#f97316,#ec4899)"></span>
+                  <div>
+                    <span class="legend-name">Instagram</span>
+                    <span class="legend-val" id="legendIg">—</span>
+                  </div>
+                </div>
+                <div class="legend-item">
+                  <span class="legend-dot" style="background: linear-gradient(135deg,#3b82f6,#818cf8)"></span>
+                  <div>
+                    <span class="legend-name">LinkedIn</span>
+                    <span class="legend-val" id="legendLi">—</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-card glass-card pillar-card">
+            <div class="card-header">
+              <h3 class="card-title">Content Pillars</h3>
+            </div>
+            <div class="pillar-list" id="pillarList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CALENDAR PAGE ===== -->
+    <section class="page hidden" id="page-calendar">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Content Calendar</h1>
+          <p class="page-subtitle">Plan and visualize your content schedule.</p>
+        </div>
+        <div class="cal-nav">
+          <button class="icon-btn" id="calPrev"><i data-lucide="chevron-left" size="16"></i></button>
+          <span class="cal-month-label" id="calMonthLabel"></span>
+          <button class="icon-btn" id="calNext"><i data-lucide="chevron-right" size="16"></i></button>
+        </div>
+      </div>
+      <div class="glass-card calendar-card">
+        <div class="cal-weekdays">
+          <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===== POSTS PAGE ===== -->
+    <section class="page hidden" id="page-posts">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Post Manager</h1>
+          <p class="page-subtitle">Manage and preview all your AI-generated content.</p>
+        </div>
+        <div class="header-actions">
+          <div class="view-toggle">
+            <button class="view-btn active" id="tableViewBtn" title="Table view">
+              <i data-lucide="list" size="15"></i>
+            </button>
+            <button class="view-btn" id="cardViewBtn" title="Card view">
+              <i data-lucide="layout-grid" size="15"></i>
+            </button>
+          </div>
+          <button class="btn btn-primary" id="createPostBtnPosts">
+            <i data-lucide="sparkles" size="15"></i>
+            Create Post
+          </button>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="filters-row glass-card">
+        <div class="filter-group">
+          <i data-lucide="filter" size="14"></i>
+          <span class="filter-label">Filter</span>
+        </div>
+        <select class="filter-select" id="filterPlatform">
+          <option value="">All Platforms</option>
+          <option value="Instagram">Instagram</option>
+          <option value="LinkedIn">LinkedIn</option>
+        </select>
+        <select class="filter-select" id="filterPillar">
+          <option value="">All Pillars</option>
+          <option value="Education">Education</option>
+          <option value="Innovation">Innovation</option>
+          <option value="Community">Community</option>
+          <option value="Research">Research</option>
+          <option value="Career">Career</option>
+        </select>
+        <select class="filter-select" id="filterStatus">
+          <option value="">All Status</option>
+          <option value="Draft">Draft</option>
+          <option value="Ready">Ready</option>
+        </select>
+        <button class="btn btn-ghost btn-sm" id="clearFilters">
+          <i data-lucide="x" size="13"></i> Clear
+        </button>
+        <span class="filter-count" id="filterCount"></span>
+      </div>
+
+      <!-- Table View -->
+      <div class="glass-card" id="tableView">
+        <table class="posts-table">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Platform</th>
+              <th>Pillar</th>
+              <th>Status</th>
+              <th>Date</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="postsTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Card View -->
+      <div class="posts-card-grid hidden" id="cardView">
+        <div id="postsCardGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===== SETTINGS PAGE ===== -->
+    <section class="page hidden" id="page-settings">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Settings</h1>
+          <p class="page-subtitle">Configure your dashboard preferences.</p>
+        </div>
+      </div>
+      <div class="settings-grid">
+        <div class="glass-card settings-card">
+          <div class="settings-section-title"><i data-lucide="user-circle-2" size="16"></i> Profile</div>
+          <div class="settings-field">
+            <label>Display Name</label>
+            <input type="text" class="settings-input" value="Admin Kumar" />
+          </div>
+          <div class="settings-field">
+            <label>Email</label>
+            <input type="email" class="settings-input" value="admin@bennett.edu.in" />
+          </div>
+          <div class="settings-field">
+            <label>Role</label>
+            <input type="text" class="settings-input" value="SoAI Content Manager" />
+          </div>
+          <button class="btn btn-primary">Save Changes</button>
+        </div>
+        <div class="glass-card settings-card">
+          <div class="settings-section-title"><i data-lucide="key" size="16"></i> API Configuration</div>
+          <div class="settings-field">
+            <label>Gemini API Key</label>
+            <input type="password" class="settings-input" value="demo_gemini_key_123456" />
+          </div>
+          <div class="settings-field">
+            <label>OpenAI API Key</label>
+            <input type="password" class="settings-input" value="demo_openai_key_abcdef" />
+          </div>
+          <div class="settings-field">
+            <label>Supabase URL</label>
+            <input type="text" class="settings-input" value="demo_supabase_url" />
+          </div>
+          <button class="btn btn-primary">Update Keys</button>
+        </div>
+        <div class="glass-card settings-card">
+          <div class="settings-section-title"><i data-lucide="share-2" size="16"></i> Platform Connections</div>
+          <div class="platform-conn">
+            <div class="platform-conn-item">
+              <div class="platform-conn-info">
+                <span class="platform-icon ig"></span>
+                <span>Instagram</span>
+              </div>
+              <span class="status-badge status-ready">Connected</span>
+            </div>
+            <div class="platform-conn-item">
+              <div class="platform-conn-info">
+                <span class="platform-icon li"></span>
+                <span>LinkedIn</span>
+              </div>
+              <span class="status-badge status-draft">Disconnected</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ===== POST DETAIL DRAWER ===== -->
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="detail-drawer" id="detailDrawer">
+  <div class="drawer-header">
+    <div class="drawer-title-wrap">
+      <h3 class="drawer-title" id="drawerTitle">Post Detail</h3>
+      <div id="drawerMeta"></div>
+    </div>
+    <div class="drawer-actions">
+      <button class="btn btn-ghost btn-sm" id="drawerEditBtn"><i data-lucide="pencil" size="13"></i> Edit</button>
+      <button class="icon-btn" id="drawerClose"><i data-lucide="x" size="16"></i></button>
+    </div>
+  </div>
+  <div class="drawer-body">
+    <!-- Caption Tabs -->
+    <div class="tab-strip">
+      <button class="tab-btn active" data-tab="caption-ig">
+        <span class="platform-dot ig"></span> Instagram
+      </button>
+      <button class="tab-btn" data-tab="caption-li">
+        <span class="platform-dot li"></span> LinkedIn
+      </button>
+    </div>
+    <div class="tab-panel active" id="tab-caption-ig">
+      <div class="drawer-section">
+        <label class="drawer-label">Caption</label>
+        <div class="caption-box" id="drawerCaptionIg"></div>
+      </div>
+    </div>
+    <div class="tab-panel hidden" id="tab-caption-li">
+      <div class="drawer-section">
+        <label class="drawer-label">Caption</label>
+        <div class="caption-box" id="drawerCaptionLi"></div>
+      </div>
+    </div>
+    <div class="drawer-section">
+      <label class="drawer-label">Hashtags</label>
+      <div class="hashtag-list" id="drawerHashtags"></div>
+    </div>
+    <div class="drawer-section">
+      <label class="drawer-label">Call to Action</label>
+      <div class="cta-box" id="drawerCta"></div>
+    </div>
+    <div class="drawer-section">
+      <label class="drawer-label">Visual Preview</label>
+      <div class="visual-preview" id="visualPreviewContainer">
+        <!-- Hidden Input -->
+        <input type="file" id="imageUploadInput" accept="image/png, image/jpeg, image/jpg, image/webp" hidden />
+        
+        <!-- Placeholder View -->
+        <div class="preview-placeholder" id="previewPlaceholder">
+          <i data-lucide="image" size="28"></i>
+          <span>Visual placeholder</span>
+          <span class="preview-hint">Drag & drop or <button class="btn-link" id="uploadTrigger" style="font-weight:600; text-decoration:underline;">upload</button></span>
+        </div>
+
+        <!-- Image View (Hidden by default) -->
+        <div class="preview-image-wrapper hidden" id="previewImageWrapper">
+          <img src="" alt="Preview" id="previewImg" class="preview-image" />
+          <div class="preview-overlay">
+            <button class="action-btn sm" id="changeImgBtn"><i data-lucide="refresh-cw" size="12"></i> Change</button>
+            <button class="action-btn sm danger" id="removeImgBtn"><i data-lucide="trash-2" size="12"></i> Remove</button>
+          </div>
+        </div>
+
+        <!-- Loading Shimmer -->
+        <div class="shimmer-overlay hidden" id="previewLoader"></div>
+      </div>
+    </div>
+    <div class="drawer-ctas">
+      <button class="btn btn-primary full-width"><i data-lucide="sparkles" size="14"></i> Regenerate with AI</button>
+      <button class="btn btn-ghost full-width"><i data-lucide="download" size="14"></i> Export Draft</button>
+    </div>
+  </div>
+</aside>
+
+<!-- ===== CREATE POST MODAL ===== -->
+<div class="modal-overlay" id="createModalOverlay">
+  <div class="modal glass-card" id="createModal">
+    <div class="modal-header">
+      <div>
+        <h3 class="modal-title">Create New Post</h3>
+        <p class="modal-sub">Let AI craft your next piece of content</p>
+      </div>
+      <button class="icon-btn" id="createModalClose"><i data-lucide="x" size="16"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-field">
+        <label class="form-label">Topic / Idea <span class="required">*</span></label>
+        <input type="text" class="form-input" id="newTopic" placeholder="e.g. AI in healthcare diagnostics…" />
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label class="form-label">Platform</label>
+          <select class="form-input" id="newPlatform">
+            <option value="Instagram">Instagram</option>
+            <option value="LinkedIn">LinkedIn</option>
+            <option value="Both">Both</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label class="form-label">Content Pillar</label>
+          <select class="form-input" id="newPillar">
+            <option value="Education">Education</option>
+            <option value="Innovation">Innovation</option>
+            <option value="Community">Community</option>
+            <option value="Research">Research</option>
+            <option value="Career">Career</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-field">
+        <label class="form-label">Tone</label>
+        <div class="tone-options">
+          <label class="tone-opt"><input type="radio" name="tone" value="Professional" checked/><span>Professional</span></label>
+          <label class="tone-opt"><input type="radio" name="tone" value="Casual"/><span>Casual</span></label>
+          <label class="tone-opt"><input type="radio" name="tone" value="Inspirational"/><span>Inspirational</span></label>
+          <label class="tone-opt"><input type="radio" name="tone" value="Educational"/><span>Educational</span></label>
+        </div>
+      </div>
+      <div class="form-field">
+        <label class="form-label">Schedule Date</label>
+        <input type="date" class="form-input" id="newDate" />
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" id="cancelCreate">Cancel</button>
+      <button class="btn btn-primary btn-generate" id="generateBtn">
+        <i data-lucide="sparkles" size="15"></i>
+        <span id="generateBtnText">Generate with AI</span>
+        <div class="btn-loader hidden" id="btnLoader"></div>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CALENDAR DAY PANEL ===== -->
+<div class="modal-overlay" id="calDayOverlay">
+  <div class="modal glass-card modal-sm" id="calDayModal">
+    <div class="modal-header">
+      <div>
+        <h3 class="modal-title" id="calDayTitle">Posts on —</h3>
+        <p class="modal-sub" id="calDayCount">— posts scheduled</p>
+      </div>
+      <button class="icon-btn" id="calDayClose"><i data-lucide="x" size="16"></i></button>
+    </div>
+    <div class="modal-body" id="calDayBody"></div>
+  </div>
+</div>
+
+<!-- ===== NOTIFICATION PANEL ===== -->
+<div class="notif-panel glass-card" id="notifPanel">
+  <div class="notif-header">
+    <span>Notifications</span>
+    <button class="btn-link">Mark all read</button>
+  </div>
+  <div class="notif-list">
+    <div class="notif-item unread">
+      <div class="notif-dot"></div>
+      <div class="notif-body">
+        <span class="notif-text">3 posts are ready to review</span>
+        <span class="notif-time">2m ago</span>
+      </div>
+    </div>
+    <div class="notif-item unread">
+      <div class="notif-dot"></div>
+      <div class="notif-body">
+        <span class="notif-text">AI generated "ML Model Optimization" post</span>
+        <span class="notif-time">1h ago</span>
+      </div>
+    </div>
+    <div class="notif-item">
+      <div class="notif-dot"></div>
+      <div class="notif-body">
+        <span class="notif-text">Weekly report is available</span>
+        <span class="notif-time">Yesterday</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
